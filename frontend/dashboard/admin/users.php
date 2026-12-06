@@ -1,7 +1,7 @@
 <?php
     session_start();
     require_once("../../includes/db.php");
-    if(!isset($_SESSION['user']) || !isset($_SESSION['role'])){
+    if(!isset($_SESSION['user']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin'){
         header("location: ../../Auth/logout.php");
         exit();
     }
